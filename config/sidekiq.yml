@@ -1,0 +1,9 @@
+:concurrency: 5
+:queues:
+  - default
+
+:schedule:
+  crawl_mindset_tips:
+    cron: '0 6 * * 1-5'  # Run at 6 AM Monday-Friday
+    class: CrawlMindsetTipsJob
+    queue: default 

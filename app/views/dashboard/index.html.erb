@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MindsetMastery Dashboard</title>
+  <style>
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    .section { margin-bottom: 40px; }
+    .card { border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 5px; }
+    .button { 
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      margin: 5px;
+    }
+    .button:hover { background-color: #0056b3; }
+    .status {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    .status-pending { background-color: #ffd700; }
+    .status-approved { background-color: #90ee90; }
+    .status-produced { background-color: #87ceeb; }
+    .status-uploaded { background-color: #98fb98; }
+    .status-failed { background-color: #ffcccb; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>MindsetMastery Dashboard</h1>
+    
+    <div class="section">
+      <h2>Actions</h2>
+      <%= button_to 'Crawl New Tips', crawl_dashboard_path, method: :post, class: 'button' %>
+    </div>
+
+    <div class="section">
+      <h2>Recent Mindset Tips</h2>
+      <% @mindset_tips.each do |tip| %>
+        <div class="card">
+          <h3><%= tip.topic %></h3>
+          <p><strong>Industry:</strong> <%= tip.industry %></p>
+          <p><strong>Strategy:</strong> <%= tip.strategy %></p>
+          <p><strong>Case Study:</strong> <%= tip.case_study %></p>
+          <p><strong>Source:</strong> <a href="<%= tip.source_url %>" target="_blank"><%= tip.source_url %></a></p>
+          <p><strong>Videos:</strong> <%= tip.videos.count %></p>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="section">
+      <h2>Videos</h2>
+      <% @videos.each do |video| %>
+        <div class="card">
+          <h3>Video #<%= video.id %></h3>
+          <p><strong>Mindset Tip:</strong> <%= video.mindset_tip.topic %></p>
+          <p><strong>Status:</strong> <span class="status status-<%= video.status %>"><%= video.status %></span></p>
+          <p><strong>Script:</strong> <%= video.script %></p>
+          
+          <% if video.status == 'pending' %>
+            <%= button_to 'Approve', approve_video_dashboard_path(video), method: :post, class: 'button' %>
+          <% end %>
+
+          <% if video.youtube_id.present? %>
+            <p>
+              <strong>YouTube:</strong>
+              <a href="https://youtube.com/watch?v=<%= video.youtube_id %>" target="_blank">
+                View on YouTube
+              </a>
+            </p>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</body>
+</html> 
